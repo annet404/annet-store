@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annet Store - Punto de Venta</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================
+     ENCABEZADO
+     ============================================ -->
+<div class="header">
+    <h1>Annet Store - Punto de Venta</h1>
+    <p>Mangas | Manhuas | Novelas | Peluches | Ropa | Zapatos | Gorros</p>
+</div>
+
+<!-- ============================================
+     CONTENEDOR PRINCIPAL
+     ============================================ -->
+<div class="container">
+    
+    <!-- ==================== COLUMNA IZQUIERDA: PRODUCTOS ==================== -->
+    <div class="products-panel">
+        <div class="search-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar producto por nombre o categoría...">
+        </div>
+        <div id="productsGrid" class="products-grid">
+            <div class="loading">Cargando productos...</div>
+        </div>
+    </div>
+
+    <!-- ==================== COLUMNA DERECHA: CARRITO ==================== -->
+    <div class="cart-panel">
+        <h3>🛒 Carrito de Compras</h3>
+        
+        <!-- Sección de cliente -->
+        <div class="client-section">
+            <label>👤 Cliente:</label>
+            <div style="display: flex; gap: 5px;">
+                <select id="clientSelect" class="client-select"></select>
+                <button class="btn-small" onclick="openClientModal()">+ Nuevo</button>
+            </div>
+            <div id="clientPoints" class="client-points">⭐ Puntos acumulados: 0</div>
+        </div>
+        
+        <!-- Lista de items del carrito -->
+        <div id="cartItems" class="cart-items">
+            <div class="empty-cart">🛍️ No hay productos en el carrito</div>
+        </div>
+        
+        <!-- Resumen de compra -->
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>📦 Subtotal:</span>
+                <span id="subtotal">₲ 0</span>
+            </div>
+            <div class="summary-row">
+                <span>🏷️ Descuento:</span>
+                <input type="number" id="discountInput" class="discount-input" value="0" step="1000" min="0">
+            </div>
+            <div class="summary-row total">
+                <span>💰 Total:</span>
+                <span id="total">₲ 0</span>
+            </div>
+        </div>
+        
+        <!-- Métodos de pago -->
+        <div class="payment-methods">
+            <button class="payment-btn" onclick="selectPayment('Efectivo')">💰 Efectivo</button>
+            <button class="payment-btn" onclick="selectPayment('Tarjeta')">💳 Tarjeta</button>
+            <button class="payment-btn" onclick="selectPayment('Transferencia')">🏦 Transferencia</button>
+        </div>
+        
+        <!-- Botón completar venta -->
+        <button class="btn-primary" onclick="completeSale()"> Completar Venta</button>
+    </div>
+</div>
+
+<!-- ============================================
+     MODAL: FICHA DEL CLIENTE
+     ============================================ -->
+<div id="clientModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3> Ficha del Cliente</h3>
+            <span class="close" onclick="closeClientModal()">&times;</span>
+        </div>
+        <form id="clientForm">
+            <div class="form-group">
+                <label>Nombre completo *</label>
+                <input type="text" id="clientName" required placeholder="Ej: Ana García">
+            </div>
+            <div class="form-group">
+                <label>RUC / CI</label>
+                <input type="text" id="clientRuc" placeholder="Ej: 1234567-8">
+            </div>
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="clientEmail" placeholder="cliente@email.com">
+            </div>
+            <div class="form-group">
+                <label>Teléfono / Celular</label>
+                <input type="text" id="clientPhone" placeholder="Ej: 0981123456">
+            </div>
+            <div class="form-group">
+                <label>Ciudad</label>
+                <input type="text" id="clientCity" value="Asunción">
+            </div>
+            <div class="form-group">
+                <label>País</label>
+                <input type="text" id="clientCountry" value="Paraguay">
+            </div>
+            <button type="submit" class="btn-primary">💾 Guardar Cliente</button>
+        </form>
+    </div>
+</div>
+
+<!-- ============================================
+     MODAL: FACTURA
+     ============================================ -->
+<div id="invoiceModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3> Factura de Venta</h3>
+            <span class="close" onclick="closeInvoiceModal()">&times;</span>
+        </div>
+        <div id="invoiceContent"></div>
+        <button class="btn-primary" onclick="printInvoice()" style="margin-top: 15px;"> Imprimir Factura</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
